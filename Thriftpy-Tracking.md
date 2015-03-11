@@ -95,6 +95,6 @@ server              | 3. read rpc call                      |
                     +---------------------------------------+
 ```
 
-Server use `Tracker` to handle `RequestHeader`. It just stores this header and use it to generate the next nested rpc calls. So it can transfer this request id to the next calls.
+Server uses `Tracker` to handle `RequestHeader`. It just stores this header and use it to generate the next headers for nested rpc calls. So it can transfer this request id to the next calls.
 
 
