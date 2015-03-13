@@ -44,13 +44,13 @@ Data structures:
 ```thrift
 struct RequestHeader {
     1: string request_id
-    2: i32 seq
+    2: string seq
 }
 
 struct RequestInfo {
     1: string request_id // used to identify a request
     2: string api // api name
-    3: i32 seq // sequence number
+    3: string seq // rpc call sequence
     4: string client // client name
     5: string server // server name
     6: bool status // request status
@@ -71,6 +71,12 @@ Used to generate a new request header.
 Used to store the received header for transferring the header info.
 * `record`, args: `RequestInfo` and `exception`, return: None.
 Used to record tracking info.
+
+`seq` is the call sequence represented as a string of dot separated numbers
+like 1, 1.1, 1.1.1, 1.2, 1.2.1. When server `handle` a request header, it set
+two thread local variables `header` and `counter`. If it has nested rpc calls
+it should increase `counter` by one and generate a new seq by concatenating
+`header.seq` and `counter`.
 
 When a rpc request finished client build a `RequestInfo` and use `Tracker` to
 record this info.
@@ -96,5 +102,3 @@ server              | 3. read rpc call                      |
 ```
 
 Server uses `Tracker` to handle `RequestHeader`. It just stores this header and use it to generate the next headers for nested rpc calls. So it can transfer this request id to the next calls.
-
-
